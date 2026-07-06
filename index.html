@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kavishe University Helper Pro V12</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #0b1329; }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .input-dark {
+            background-color: #111a2e;
+            border: 1px solid #1e293b;
+            color: #f1f5f9;
+        }
+        .input-dark:focus {
+            border-color: #2563eb;
+            outline: none;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen font-sans antialiased overflow-x-hidden">
+
+    <!-- 1. UKURASA WA KUSAJILI NA KUINGIA (AUTH MODULE) -->
+    <div id="authScreen" class="flex min-h-screen items-center justify-center p-4">
+        <div class="w-full max-w-md glass-card border border-slate-800 p-8 rounded-3xl shadow-2xl text-center space-y-6">
+            <div class="mx-auto h-16 w-16 bg-blue-600/20 text-blue-500 rounded-2xl flex items-center justify-center text-3xl shadow-lg border border-blue-500/30">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div>
+                <h2 id="authTitle" class="text-xl font-black uppercase tracking-wider text-white">KAVISHE UNIVERSITY HELPER</h2>
+                <p id="authDesc" class="text-xs text-slate-400 mt-1">Ingia au jisajili kuanzia masomo ya Chuo Kikuu na Uchambuzi wa Ngazi ya Juu</p>
+            </div>
+            <div id="authAlert" class="hidden text-xs py-2.5 px-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 font-bold text-left"></div>
+            <form id="authForm" class="space-y-4 text-left">
+                <div id="nameInputGroup" class="space-y-1.5">
+                    <label class="text-[10px] font-black tracking-widest uppercase text-slate-400">Jina Kamili</label>
+                    <input type="text" id="authName" placeholder="Mwanafunzi Mkuu" class="w-full input-dark rounded-xl px-4 py-3 text-xs shadow-inner">
+                </div>
+                <div class="space-y-1.5">
+                    <label class="text-[10px] font-black tracking-widest uppercase text-slate-400">Barua Pepe (Email)</label>
+                    <input type="email" id="authEmail" placeholder="mfano@gmail.com" required class="w-full input-dark rounded-xl px-4 py-3 text-xs shadow-inner">
+                </div>
+                <div class="space-y-1.5">
+                    <label class="text-[10px] font-black tracking-widest uppercase text-slate-400">Nywila (Password)</label>
+                    <input type="password" id="authPassword" placeholder="........" required class="w-full input-dark rounded-xl px-4 py-3 text-xs shadow-inner">
+                </div>
+                <button type="submit" id="authSubmitBtn" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-black text-xs uppercase py-3.5 rounded-xl shadow-lg shadow-blue-600/20 transition-all mt-4">
+                    SAJILI AKAUNTI
+                </button>
+            </form>
+            <div>
+                <span id="toggleAuthMode" class="text-xs text-blue-400 hover:text-blue-300 font-medium cursor-pointer underline transition">
+                    Tayari una akaunti? Ingia Hapa
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. DASHIBODI KUU YA MASOMO -->
+    <div id="appScreen" class="hidden min-h-screen flex flex-col">
+        <nav class="glass-card border-b border-slate-800/80 sticky top-0 z-40 px-4 py-3 shadow-xl">
+            <div class="max-w-7xl mx-auto flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="h-9 w-9 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
+                        <i class="fa-solid fa-university text-white text-base"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-sm font-black tracking-wider uppercase text-white">Kavishe University Helper</h1>
+                        <p class="text-[9px] font-bold text-blue-400 uppercase tracking-widest">PRO VERSION V12</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <span id="userDisplay" class="text-xs text-slate-300 font-medium hidden sm:inline"></span>
+                    <button id="logoutBtn" class="bg-slate-800 hover:bg-red-950 border border-slate-700 hover:border-red-900/40 text-slate-300 hover:text-red-400 h-8 px-3 rounded-lg text-[10px] font-black uppercase tracking-wider transition">
+                        <i class="fa-solid fa-right-from-bracket mr-1"></i> Toka
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="max-w-7xl mx-auto p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1 w-full">
+            <!-- Kushoto Panel -->
+            <section class="lg:col-span-4 space-y-4">
+                <!-- Gemini Key -->
+                <div class="glass-card p-4 rounded-2xl border border-slate-800 shadow-xl">
+                    <h3 class="text-xs font-black uppercase tracking-wider text-slate-400 mb-2.5">
+                        <i class="fa-solid fa-key text-blue-400 mr-2"></i> Ufunguo wa AI (Gemini API Key)
+                    </h3>
+                    <div class="flex gap-2">
+                        <input type="password" id="apiKeyField" placeholder="Weka API Key yako hapa..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+                        <button id="saveKeyBtn" class="bg-blue-600 hover:bg-blue-500 px-4 rounded-xl text-xs font-bold transition text-white">
+                            <i class="fa-solid fa-save"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Syllabus Panel -->
+                <div class="glass-card p-4 rounded-2xl border border-slate-800 space-y-3 shadow-xl">
+                    <h3 class="text-xs font-black uppercase tracking-wider text-blue-400">
+                        <i class="fa-solid fa-book-bookmark mr-2"></i> Mtaala wa Chuo Kikuu
+                    </h3>
+                    <div class="space-y-1.5">
+                        <label class="text-[9px] font-black text-slate-500 uppercase tracking-widest">Kitengo / Ndaki</label>
+                        <select id="selectCollege" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-300 focus:outline-none">
+                            <option value="CIVE">CIVE - Informatics & Virtual Education</option>
+                            <option value="LAW">Faculty of Law (Sheria)</option>
+                            <option value="COBE">COBE - Business & Economics</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="text-[9px] font-black text-slate-500 uppercase tracking-widest">Mwaka wa Masomo (Level)</label>
+                        <select id="selectLevel" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-300 focus:outline-none">
+                            <option value="Level 100">Level 100 (Mwaka wa Kwanza)</option>
+                            <option value="Level 200">Level 200 (Mwaka wa Pili)</option>
+                            <option value="Level 300">Level 300 (Mwaka wa Tatu)</option>
+                            <option value="Level 400">Level 400 (Mwaka wa Nne)</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="text-[9px] font-black text-slate-500 uppercase tracking-widest">Somo / Kozi (Course)</label>
+                        <select id="selectCourse" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-300 focus:outline-none"></select>
+                    </div>
+                    <button id="lectureBtn" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-black text-xs uppercase py-3.5 rounded-xl shadow-lg transition mt-2">
+                        <i class="fa-solid fa-chalkboard-user mr-1"></i> Anza Mhadhara wa Profesa
+                    </button>
+                </div>
+
+                <!-- GPA Calculator -->
+                <div class="glass-card p-4 rounded-2xl border border-slate-800 space-y-3 shadow-xl">
+                    <h3 class="text-xs font-black uppercase tracking-wider text-amber-500">
+                        <i class="fa-solid fa-calculator mr-2"></i> Kikokotoo cha GPA (Tanzania Standard)
+                    </h3>
+                    <div class="grid grid-cols-3 gap-2">
+                        <input type="number" id="courseCredits" placeholder="Credits" class="bg-slate-950 border border-slate-800 rounded-xl px-2 py-2 text-xs text-white text-center focus:outline-none">
+                        <select id="courseGrade" class="bg-slate-950 border border-slate-800 rounded-xl px-2 py-2 text-xs text-slate-300 focus:outline-none">
+                            <option value="A">A</option>
+                            <option value="B+">B+</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                            <option value="D">D</option>
+                            <option value="F">F</option>
+                        </select>
+                        <button id="addGradeBtn" class="bg-amber-600 text-white text-xs font-bold rounded-xl transition">Weka</button>
+                    </div>
+                    <div class="text-center py-2 bg-slate-950/60 rounded-xl border border-slate-800 text-xs text-slate-400 font-bold">
+                        GPA YAKO SASA: <span class="text-amber-400 text-sm font-black ml-1" id="gpaValue">0.00</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Kulia Panel -->
+            <section class="lg:col-span-8 space-y-4">
+                <div class="glass-card rounded-2xl border border-slate-800/80 flex flex-col h-[600px] lg:h-[680px] overflow-hidden shadow-2xl">
+                    <div class="px-4 py-3 bg-slate-900/40 border-b border-slate-800 flex justify-between items-center">
+                        <h2 id="lectureBoardTitle" class="text-xs font-black uppercase text-slate-300 tracking-wider">Ubao wa Chuo Kikuu (Lecture Board)</h2>
+                        <span class="text-[9px] font-black uppercase bg-slate-950 px-2 py-0.5 rounded border border-slate-800 text-blue-400">Lecturer Kavishe AI</span>
+                    </div>
+                    <div id="lectureOutput" class="flex-1 p-5 overflow-y-auto space-y-4 text-xs text-slate-300 bg-slate-950/20 leading-relaxed">
+                        <p class="text-slate-400 italic">
+                            <i class="fa-solid fa-circle-info text-blue-400 mr-1"></i> Akaunti yako imehakikiwa kwenye Firebase. Chagua Ndaki na Somo ili kuanza.
+                        </p>
+                    </div>
+                    <div class="p-3 bg-slate-900/60 border-t border-slate-800 flex items-center gap-2">
+                        <input type="text" id="universityChatInput" placeholder="Uliza ufafanuzi wa ziada hapa..." class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-xs text-white focus:outline-none">
+                        <button id="sendUniChatBtn" class="h-10 px-4 bg-blue-600 text-white rounded-xl text-xs font-black uppercase tracking-wider transition flex items-center justify-center gap-1.5 shadow-lg">
+                            <span>Tuma</span> <i class="fa-solid fa-paper-plane text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- CONFIGURATIONS AND ENGINE -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCx7nOR0DjKfEt3PkVTeZFa9xQP0_EPysI",
+            authDomain: "kavishe-smart-app.firebaseapp.com",
+            projectId: "kavishe-smart-app",
+            storageBucket: "kavishe-smart-app.firebasestorage.app",
+            messagingSenderId: "861071206882",
+            appId: "1:861071206882:web:02cb51b55db7696ab371bb"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+   // ==========================================
+        // 🛠️ DATABASE YA MASOMO (FLEXIBLE ARCHITECTURE) - VERSION INTERNATIONALLY EXTENDED
+        // ==========================================
+        const universitySyllabus = {
+            "CIVE": {
+                "Level 100": [
+                    { "code": "CS 112", "name": "Fundamentals of Programming", "topics": ["Programming Logic", "Data Types", "Loops", "Arrays"] },
+                    { "code": "IS 111", "name": "Introduction to Computer Systems", "topics": ["Hardware Architecture", "Operating Systems", "Memory Systems"] },
+                    { "code": "MT 111", "name": "Discrete Mathematics", "topics": ["Set Theory", "Matrices", "Logic Gates", "Graph Theory"] },
+                    { "code": "DS 101", "name": "Development Studies I", "topics": ["Social Development", "Globalization Economics", "African Politics"] },
+                    { "code": "CS 101", "name": "Introduction to Computer Science", "topics": ["History of Computing", "Binary Arithmetic", "Boolean Logic"] },
+                    { "code": "SE 111", "name": "Introduction to Software Engineering", "topics": ["Software Myths", "Development Life Cycle", "Coding Standards"] },
+                    { "code": "IS 112", "name": "Technical Writing for IT Specialists", "topics": ["Report Formulation", "Academic Citations", "Project Proposals"] },
+                    { "code": "MT 112", "name": "Calculus for Computing", "topics": ["Limits & Continuity", "Differentiation", "Integration Applications"] },
+                    { "code": "CN 111", "name": "Introduction to Web Technologies", "topics": ["HTML5 Structural Elements", "CSS Styling", "Web Hosting Basics"] },
+                    { "code": "CS 115", "name": "Computer Maintenance & Repair", "topics": ["Troubleshooting", "OS Installation", "Hardware Assembly"] },
+                    { "code": "IS 115", "name": "Digital Logic Design", "topics": ["Karnaugh Maps", "Combinational Circuits", "Sequential Circuits"] },
+                    { "code": "DS 102", "name": "Development Studies II", "topics": ["Tanzanian Economy", "Sustainable Development Goals", "Gender Equality"] },
+                    { "code": "CS 120", "name": "Introduction to Multimedia Systems", "topics": ["Audio Digitization", "Video Compression", "Graphic Formats Techniques"] },
+                    { "code": "IS 130", "name": "Business Information Systems", "topics": ["E-Commerce Frameworks", "Transaction Processing Systems", "Digital Office Tools"] }
+                ],
+                "Level 200": [
+                    { "code": "SE 211", "name": "Data Structures & Algorithms", "topics": ["Linked Lists & Stacks", "Trees and Graphs", "Algorithm Complexity"] },
+                    { "code": "IS 214", "name": "Database Management Systems (DBMS)", "topics": ["ER Diagrams", "Advanced SQL Queries", "Normalization"] },
+                    { "code": "CN 211", "name": "Data Communication & Networks", "topics": ["OSI Model", "IP Addressing Protocols", "Routing Systems"] },
+                    { "code": "CS 215", "name": "Object Oriented Programming", "topics": ["Classes & Objects", "Inheritance", "Polymorphism", "Encapsulation"] },
+                    { "code": "SE 212", "name": "Software Requirements Engineering", "topics": ["SRS Documentation", "Elicitation Techniques", "Prototyping"] },
+                    { "code": "IS 215", "name": "System Analysis and Design", "topics": ["DFD Diagrams", "Use Case Analysis", "Object Modeling"] },
+                    { "code": "CN 212", "name": "Network Routing & Switching", "topics": ["VLAN Configurations", "OSPF Routing", "Switch Security"] },
+                    { "code": "CS 218", "name": "Advanced JavaScript and Web Frameworks", "topics": ["DOM Manipulation", "Asynchronous JS", "Tailwind Integration"] },
+                    { "code": "IS 220", "name": "Human Computer Interaction (HCI)", "topics": ["User Experience UI/UX", "Usability Testing", "Interface Design"] },
+                    { "code": "MT 211", "name": "Linear Algebra for AI", "topics": ["Vector Spaces", "Eigenvalues & Eigenvectors", "Matrix Transformations"] },
+                    { "code": "CS 222", "name": "Operating Systems Architecture", "topics": ["Process Scheduling", "Memory Allocation", "Deadlocks Management"] },
+                    { "code": "SE 225", "name": "Mobile Application Development I", "topics": ["Android Studio", "XML/Compose layouts", "Activity Lifecycle"] },
+                    { "code": "CS 240", "name": "Web Application Engineering (PHP/Node)", "topics": ["MVC Backend Architecture", "Session Management Security", "REST API Development"] },
+                    { "code": "CN 250", "name": "Linux/Unix Administration", "topics": ["Bash Scripting", "User Permissions Management", "Cron Job Automation"] }
+                ],
+                "Level 300": [
+                    { "code": "SE 311", "name": "Software Engineering Principles", "topics": ["SDLC Frameworks", "Agile & Scrum", "Software Testing"] },
+                    { "code": "CS 315", "name": "Artificial Intelligence & Gemini API", "topics": ["Neural Networks", "LLM Configurations", "API Architectures"] },
+                    { "code": "IS 321", "name": "Information Systems Security", "topics": ["Cryptography", "Network Protection", "Cyber Crime Laws"] },
+                    { "code": "CS 322", "name": "Cloud Computing Infrastructure", "topics": ["Virtualization", "SaaS/PaaS/IaaS Models", "AWS & Google Cloud"] },
+                    { "code": "SE 315", "name": "Software Architecture & Design Patterns", "topics": ["MVC Pattern", "Singleton Design", "Microservices Design"] },
+                    { "code": "IS 318", "name": "IT Project Management", "topics": ["Agile Project Tracking", "Risk Assessment", "Gantt Charts"] },
+                    { "code": "CN 311", "name": "Wireless Communication Networks", "topics": ["5G Architecture", "Satellite Communication", "IoT Protocols"] },
+                    { "code": "CS 340", "name": "Machine Learning Foundations", "topics": ["Supervised Learning", "Linear Regression", "Decision Trees"] },
+                    { "code": "SE 322", "name": "Advanced Mobile Development II", "topics": ["Cross-Platform Flutter", "State Management", "Firebase Integration"] },
+                    { "code": "IS 325", "name": "Enterprise Resource Planning (ERP)", "topics": ["SAP Architecture", "Business Workflows", "System Integration"] },
+                    { "code": "CS 350", "name": "Formal Languages & Automata Theory", "topics": ["Context-Free Grammars", "Turing Machines", "Finite State Automata"] },
+                    { "code": "CS 365", "name": "Computer Graphics & Animation", "topics": ["2D/3D Transformations", "Ray Tracing", "OpenGL Programming"] },
+                    { "code": "IS 370", "name": "Geographic Information Systems (GIS)", "topics": ["Spatial Data Modeling", "ArcGIS Core Frameworks", "GPS Data Integration"] }
+                ],
+                "Level 400": [
+                    { "code": "SE 412", "name": "Distributed Systems", "topics": ["Parallel Processing", "Client-Server Architectures", "Cloud Compute Networks"] },
+                    { "code": "CS 450", "name": "Final Year Engineering Project", "topics": ["System Requirements", "System Integration", "Deployment & QA"] },
+                    { "code": "CS 411", "name": "Advanced Artificial Intelligence", "topics": ["Deep Learning", "Natural Language Processing", "Computer Vision"] },
+                    { "code": "IS 415", "name": "Cyber Security & Digital Forensics", "topics": ["Penetration Testing", "Malware Analysis", "Evidence Recovery"] },
+                    { "code": "SE 420", "name": "Software Quality Assurance", "topics": ["Automated Testing", "CI/CD Pipelines", "ISO Code Standards"] },
+                    { "code": "CN 415", "name": "Network Management & Administration", "topics": ["SNMP Protocol", "Linux Server Admin", "Active Directory"] },
+                    { "code": "CS 425", "name": "Data Science & Big Data Analytics", "topics": ["Hadoop Ecosystem", "Data Pipelines", "Predictive Analytics"] },
+                    { "code": "IS 430", "name": "Professional Ethics in ICT", "topics": ["Intellectual Property", "TCRA Regulations", "Data Privacy Laws"] },
+                    { "code": "SE 460", "name": "Internet of Things (IoT) Engineering", "topics": ["Microcontrollers Arduino/ESP32", "MQTT/HTTP Protocols", "Sensor Network Routing"] },
+                    { "code": "CS 480", "name": "Compiler Construction", "topics": ["Lexical Analysis Processes", "Parsing Algorithms", "Code Generation Optimization"] }
+                ]
+            },
+            "LAW": {
+                "Level 100": [
+                    { "code": "LW 101", "name": "Constitutional Law I", "topics": ["Separation of Powers", "Executive Powers", "Bill of Rights"] },
+                    { "code": "LW 102", "name": "Law of Contract I", "topics": ["Offer and Acceptance", "Consideration Laws", "Breach Remedies"] },
+                    { "code": "LW 105", "name": "Legal Method & Research", "topics": ["Statutory Interpretation", "Case Analysis Styles", "Legal Drafting"] },
+                    { "code": "LW 103", "name": "Law of Torts I", "topics": ["Negligence Elements", "Trespass to Person", "Defamation Laws"] },
+                    { "code": "LW 104", "name": "Criminal Law I", "topics": ["Principles of Liability", "General Defences", "Minor Offences"] },
+                    { "code": "LW 106", "name": "Tanzanian Legal System", "topics": ["Court Hierarchy", "Customary Law Status", "Judiciary History"] },
+                    { "code": "LW 107", "name": "Constitutional Law II", "topics": ["Union Matters", "Parliament Powers", "Zanzibar Constitution"] },
+                    { "code": "LW 108", "name": "Law of Contract II", "topics": ["Vitiating Factors", "Misrepresentation", "Illegal Contracts"] },
+                    { "code": "LW 115", "name": "Legal Systems of East Africa", "topics": ["EAC Court of Justice", "Harmonization of Regional Laws", "Treaty Frameworks"] }
+                ],
+                "Level 200": [
+                    { "code": "LW 205", "name": "Land Law & Property Rights", "topics": ["Customary Rights", "Right of Occupancy", "Mortgages"] },
+                    { "code": "LW 202", "name": "Administrative Law", "topics": ["Judicial Review", "Natural Justice", "Abuse of Administrative Office"] },
+                    { "code": "LW 208", "name": "Criminal Law & Procedures", "topics": ["Actus Reus & Mens Rea", "Homicide Laws", "Defences"] },
+                    { "code": "LW 201", "name": "Law of Torts II", "topics": ["Strict Liability", "Vicarious Liability", "Nuisance and Damages"] },
+                    { "code": "LW 203", "name": "Criminal Procedure Code", "topics": ["Bail Applications", "Arrest Warrants", "Charge Sheets"] },
+                    { "code": "LW 204", "name": "Family Law I", "topics": ["Law of Marriage Act 1971", "Dowry Conflicts", "Separation Grounds"] },
+                    { "code": "LW 206", "name": "Islamic Law Foundations", "topics": ["Sources of Sharia", "Islamic Marriage Rules", "Waqf Estates"] },
+                    { "code": "LW 207", "name": "Equity and Trusts", "topics": ["Maxims of Equity", "Fiduciary Duties", "Creation of Trusts"] },
+                    { "code": "LW 212", "name": "Consumer Protection Law", "topics": ["Product Liability Standards", "FCC Regulations Tanzania", "Consumer Rights Redress"] }
+                ],
+                "Level 300": [
+                    { "code": "LW 301", "name": "Law of Evidence", "topics": ["Admissibility of Digital Data", "Burden of Proof", "Witness Competency"] },
+                    { "code": "LW 304", "name": "Civil Procedure", "topics": ["Plaint Drafting Rules", "Summons Service", "Decree Executions"] },
+                    { "code": "LW 309", "name": "Public International Law", "topics": ["Sources of Int Law", "State Sovereignty", "United Nations Treaties"] },
+                    { "code": "LW 302", "name": "Family Law II", "topics": ["Divorce Procedures", "Child Custody & Support", "Division of Matrimonial Assets"] },
+                    { "code": "LW 303", "name": "Commercial Law", "topics": ["Sale of Goods Act", "Agency Relationships", "Hire Purchase Laws"] },
+                    { "code": "LW 305", "name": "Banking Law & Practice", "topics": ["Banker-Customer Contract", "Letter of Credit", "BOT Regulations"] },
+                    { "code": "LW 306", "name": "Insurance Law", "topics": ["Insurable Interest", "Utmost Good Faith", "Subrogation Rights"] },
+                    { "code": "LW 307", "name": "Labour Law in Tanzania", "topics": ["Employment & Labour Relations Act", "CMA Dispute Resolution", "Unfair Termination"] },
+                    { "code": "LW 315", "name": "Conveyancing & Land Transactions", "topics": ["Deed Drafting", "Title Transfer Approvals", "Land Registration Act"] },
+                    { "code": "LW 330", "name": "International Humanitarian Law", "topics": ["Geneva Conventions", "Protection of Civilians", "War Crimes Frameworks"] }
+                ],
+                "Level 400": [
+                    { "code": "LW 401", "name": "Jurisprudence", "topics": ["Natural Law School", "Legal Positivism Foundations", "Marxist Theory"] },
+                    { "code": "LW 405", "name": "Taxation Law nchini Tanzania", "topics": ["Income Tax Act", "Corporate Taxes", "TRA Revenue Appeals"] },
+                    { "code": "LW 412", "name": "Corporate Governance & Law", "topics": ["Company Formations", "Shareholders Rights", "Liquidation Processes"] },
+                    { "code": "LW 402", "name": "Human Rights Law", "topics": ["African Charter", "NECTA/Human Rights Commission", "Minority Protection"] },
+                    { "code": "LW 403", "name": "Environmental Law", "topics": ["NEMC Guidelines", "Environmental Impact Assessment", "Polluter Pays Principle"] },
+                    { "code": "LW 404", "name": "Intellectual Property Law", "topics": ["Copyright Act", "BRELA Patent Registry", "Trademark Infringements"] },
+                    { "code": "LW 406", "name": "Mining and Gas Regulations", "topics": ["Mining Act 2010", "Local Content Policies", "Sovereign Resource Rights"] },
+                    { "code": "LW 407", "name": "Alternative Dispute Resolution (ADR)", "topics": ["Arbitration Procedures", "Mediation Styles", "Negotiation Strategies"] },
+                    { "code": "LW 408", "name": "Cyber Law & Digital Assets", "topics": ["Cybercrimes Act 2015", "Electronic Evidence", "Data Protection Act 2022"] },
+                    { "code": "LW 410", "name": "Maritime Law", "topics": ["Admiralty Jurisdiction", "Carriage of Goods by Sea", "Marine Insurance"] },
+                    { "code": "LW 420", "name": "Legal Ethics & Professional Conduct", "topics": ["Advocates Act Rules", "Disciplinary Committee", "Contempt of Court"] }
+                ]
+            },
+            "COBE": {
+                "Level 100": [
+                    { "code": "EC 101", "name": "Principles of Microeconomics", "topics": ["Demand & Supply Elasticity", "Market Structures", "Consumer Behavior"] },
+                    { "code": "AC 101", "name": "Financial Accounting I", "topics": ["Double Entry Frameworks", "Trial Balances", "Ledger Extractions"] },
+                    { "code": "BM 101", "name": "Introduction to Business Administration", "topics": ["Business Environments", "Forms of Ownership", "Management Functions"] },
+                    { "code": "ST 105", "name": "Business Mathematics", "topics": ["Linear Equations", "Matrix Algebra", "Calculus in Business"] },
+                    { "code": "EC 102", "name": "Principles of Macroeconomics", "topics": ["GDP Calculations", "Inflation Dynamics", "Unemployment Analysis"] },
+                    { "code": "AC 102", "name": "Financial Accounting II", "topics": ["Partnership Accounts", "Company Financial Statements", "Depreciation Calculations"] },
+                    { "code": "ST 106", "name": "Business Statistics I", "topics": ["Data Collection", "Measures of Central Tendency", "Probability Distributions"] },
+                    { "code": "BM 105", "name": "Business Communication Skills", "topics": ["Report Formulation", "Presentation Styles", "Corporate Correspondence"] },
+                    { "code": "HR 110", "name": "Introduction to Sociology of Work", "topics": ["Industrialization Changes", "Workplace Dynamics", "Labor Relations History"] }
+                ],
+                "Level 200": [
+                    { "code": "AC 202", "name": "Corporate Finance", "topics": ["Capital Budgeting", "Cost of Capital Equations", "Risk Optimization"] },
+                    { "code": "BM 210", "name": "Marketing Management", "topics": ["Marketing Mix 4Ps", "Consumer Decisions", "Brand Strategies"] },
+                    { "code": "AC 201", "name": "Management Accounting I", "topics": ["Cost Classification", "Break-Even Analysis", "Budgetary Control"] },
+                    { "code": "EC 211", "name": "Intermediate Microeconomics", "topics": ["General Equilibrium", "Game Theory Models", "Asymmetric Information"] },
+                    { "code": "ST 205", "name": "Business Statistics II", "topics": ["Sampling Techniques", "Hypothesis Testing", "ANOVA Methods"] },
+                    { "code": "BM 215", "name": "Human Resource Management", "topics": ["Recruitment Processes", "Performance Appraisal", "Tanzanian Labour Laws"] },
+                    { "code": "AC 205", "name": "Auditing Principles I", "topics": ["Internal Audit Controls", "Audit Planning Docs", "Vouching System"] },
+                    { "code": "EC 215", "name": "Managerial Economics", "topics": ["Pricing Strategies", "Production Functions", "Demand Forecasting"] },
+                    { "code": "BM 260", "name": "Organizational Behavior", "topics": ["Individual Motivation Theories", "Group Dynamics Modals", "Leadership Matrix Options"] }
+                ],
+                "Level 300": [
+                    { "code": "BM 305", "name": "Strategic Management Operations", "topics": ["SWOT & PESTEL Analysis", "Competitive Edge Plans", "Corporate Governance"] },
+                    { "code": "EC 314", "name": "Applied Econometrics", "topics": ["Regression Diagnostics", "Hypothesis Tests", "Data Modelling"] },
+                    { "code": "AC 301", "name": "Advanced Financial Accounting", "topics": ["Group Consolidations", "Foreign Currency Transactions", "IFRS Compliance"] },
+                    { "code": "BM 312", "name": "Entrepreneurship & Innovation", "topics": ["Business Plan Writing", "Venture Capital", "SIDO Programs"] },
+                    { "code": "FI 305", "name": "Investment & Portfolio Management", "topics": ["CAPM Model", "Stock Market Analysis", "DSE Regulations"] },
+                    { "code": "AC 308", "name": "Taxation Accounting", "topics": ["Corporate Tax Computations", "VAT Returns Filing", "Withholding Taxes"] },
+                    { "code": "EC 320", "name": "Development Economics", "topics": ["Poverty Alleviation", "Foreign Aid Impacts", "Industrialization Policies"] },
+                    { "code": "BM 325", "name": "Supply Chain & Logistics", "topics": ["Procurement Guidelines", "Inventory Models", "Fleet Management"] },
+                    { "code": "AC 340", "name": "Accounting Information Systems", "topics": ["QuickBooks Auditing Integrations", "Database General Ledgers", "Internal Control Workflows"] }
+                ],
+                "Level 400": [
+                    { "code": "BM 420", "name": "International Business & Trade", "topics": ["Tariffs and Trade Agreements", "Foreign Exchange Markets", "Multinational Strategies"] },
+                    { "code": "FI 401", "name": "Financial Derivatives", "topics": ["Options Trading", "Futures & Forwards Contracts", "Risk Hedging Strategies"] },
+                    { "code": "EC 450", "name": "Economic Policy Analysis", "topics": ["Fiscal Policy Reforms", "Monetary Instruments", "IMF & World Bank Programs"] },
+                    { "code": "AC 410", "name": "Public Sector Accounting", "topics": ["IPSAS Standards", "Government Budgeting", "CAG Audit Reports"] },
+                    { "code": "BM 450", "name": "Corporate Social Responsibility (CSR)", "topics": ["Stakeholder Management", "Environmental Ethics", "Community Programs"] },
+                    { "code": "FI 415", "name": "International Finance Operations", "topics": ["Balance of Payments", "Eurocurrency Markets", "Exchange Rate Risk Management"] },
+                    { "code": "BM 460", "name": "Change Management", "topics": ["Organizational Restructuring", "Resistance to Change Factors", "Lewin's Change Model"] },
+                    { "code": "EC 465", "name": "Agricultural Economics & Policy", "topics": ["Agribusiness Financing", "Food Security Measures", "Kilimo Kwanza Analysis"] },
+                    { "code": "AC 425", "name": "Forensic Accounting & Fraud Investigation", "topics": ["Asset Misappropriation", "Money Laundering Tracing", "Expert Witness Practice"] },
+                    { "code": "BM 499", "name": "Research Project in Business Studies", "topics": ["Literature Review", "Data Analysis (SPSS)", "Research Defense Presentation"] }
+                ]
+            }
+        };
+
+        // --- AUTH ENGINE ---
+        let isLoginMode = false;
+        const authForm = document.getElementById('authForm');
+        const authTitle = document.getElementById('authTitle');
+        const authDesc = document.getElementById('authDesc');
+        const authSubmitBtn = document.getElementById('authSubmitBtn');
+        const toggleAuthMode = document.getElementById('toggleAuthMode');
+        const nameInputGroup = document.getElementById('nameInputGroup');
+        const authAlert = document.getElementById('authAlert');
+
+        function setAuthMode(loginMode) {
+            isLoginMode = loginMode;
+            authAlert.classList.add('hidden');
+            if (isLoginMode) {
+                authTitle.innerText = "INGIA (LOGIN)";
+                authDesc.innerText = "Ingia kwa akaunti yako ili uendelee na masomo ya chuo";
+                authSubmitBtn.innerText = "INGIA KWENYE MFUMO";
+                toggleAuthMode.innerText = "Huna akaunti? Jisajili Hapa";
+                nameInputGroup.classList.add('hidden');
+                document.getElementById('authName').removeAttribute('required');
+            } else {
+                authTitle.innerText = "KAVISHE UNIVERSITY HELPER";
+                authDesc.innerText = "Ingia au jisajili kuanzia masomo ya Sekondari na Advance";
+                authSubmitBtn.innerText = "SAJILI AKAUNTI";
+                toggleAuthMode.innerText = "Tayari una akaunti? Ingia Hapa";
+                nameInputGroup.classList.remove('hidden');
+              document.getElementById('authName').setAttribute('required', 'true');
+            }
+        }
+
+        setAuthMode(false);
+        toggleAuthMode.addEventListener('click', () => setAuthMode(!isLoginMode));
+
+        authForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            authAlert.classList.add('hidden');
+            const email = document.getElementById('authEmail').value.trim();
+            const password = document.getElementById('authPassword').value;
+            const name = document.getElementById('authName').value.trim();
+
+            if (isLoginMode) {
+                signInWithEmailAndPassword(auth, email, password).catch(err => {
+                    authAlert.innerText = "Makosa: " + err.message;
+                    authAlert.classList.remove('hidden');
+                });
+            } else {
+                createUserWithEmailAndPassword(auth, email, password)
+                    .then((cred) => updateProfile(cred.user, { displayName: name }))
+                    .catch(err => {
+                        authAlert.innerText = "Makosa: " + err.message;
+                        authAlert.classList.remove('hidden');
+                    });
+            }
+        });
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                document.getElementById('authScreen').classList.add('hidden');
+                document.getElementById('appScreen').classList.remove('hidden');
+                document.getElementById('userDisplay').innerText = `Msimbo: ${user.displayName || user.email}`;
+            } else {
+                document.getElementById('appScreen').classList.add('hidden');
+                document.getElementById('authScreen').classList.remove('hidden');
+            }
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', () => signOut(auth));
+
+        // --- APP CONTROLLER INTERACTION ---
+        const collegeSelect = document.getElementById('selectCollege');
+        const levelSelect = document.getElementById('selectLevel');
+        const courseSelect = document.getElementById('selectCourse');
+
+        function updateCourses() {
+            const col = collegeSelect.value;
+            const lvl = levelSelect.value;
+            const courses = universitySyllabus[col]?.[lvl] || [];
+            
+            courseSelect.innerHTML = "";
+            if(courses.length === 0) {
+                const opt = document.createElement('option');
+                opt.innerText = "Hakuna masomo level hii";
+                courseSelect.appendChild(opt);
+                return;
+            }
+            courses.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.code;
+                opt.innerText = `${c.code} - ${c.name}`;
+                courseSelect.appendChild(opt);
+            });
+        }
+
+        collegeSelect.addEventListener('change', updateCourses);
+        levelSelect.addEventListener('change', updateCourses);
+        updateCourses();
+
+        // Gemini Key Management
+        const savedKey = localStorage.getItem('kavishe_uni_key_v12');
+        if(savedKey) document.getElementById('apiKeyField').value = savedKey;
+        document.getElementById('saveKeyBtn').addEventListener('click', () => {
+            const key = document.getElementById('apiKeyField').value.trim();
+            if(key) { localStorage.setItem('kavishe_uni_key_v12', key); alert("API Key imehifadhiwa!"); }
+        });
+
+        // GPA Calculator
+        let enteredResults = [];
+        document.getElementById('addGradeBtn').addEventListener('click', () => {
+            const crd = parseInt(document.getElementById('courseCredits').value);
+            const grd = document.getElementById('courseGrade').value;
+            if(!crd || crd <= 0) return alert("Weka Credits!");
+            enteredResults.push({ credits: crd, grade: grd });
+            const gradePoints = { 'A': 5, 'B+': 4, 'B': 3, 'C': 2, 'D': 1, 'F': 0 };
+            let totalGP = 0, totalCr = 0;
+            enteredResults.forEach(r => { totalGP += (gradePoints[r.grade] * r.credits); totalCr += r.credits; });
+            document.getElementById('gpaValue').innerText = (totalGP / totalCr).toFixed(2);
+            document.getElementById('courseCredits').value = "";
+        });
+
+        // AI Lecture Logic
+        async function askUniversityAI(promptText) {
+            const key = localStorage.getItem('kavishe_uni_key_v12');
+            if(!key) return "<span class='text-red-400 font-bold'>Weka Gemini API Key yako kwanza!</span>";
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${key}`;
+            const systemContext = "Wewe ni Profesa na Mhadhiri Mkuu mwenye ushawishi mkubwa wa kitaaluma (Lecturer Kavishe AI). Unafundisha ngazi za juu chuo kikuu nchini Tanzania. Majibu yako lazima yawe ya kina sana, marefu mno, yatoe mifano hai ya kisheria au ya kiufundi. Mwishoni weka maswali matatu (3) ya kisemina ya kujadili.";
+            let payload = { contents: [{ parts: [{ text: systemContext + "\n\nOmbi: " + promptText }] }] };
+            try {
+                const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+                const data = await res.json();
+                return data.candidates[0].content.parts[0].text;
+            } catch(e) { return "<span class='text-red-400'>Tatizo la Mtandao au Key isiyo sahihi.</span>"; }
+        }
+
+        document.getElementById('lectureBtn').addEventListener('click', async () => {
+            const out = document.getElementById('lectureOutput');
+            const col = collegeSelect.value;
+            const lvl = levelSelect.value;
+            const code = courseSelect.value;
+            const courses = universitySyllabus[col]?.[lvl] || [];
+            const courseObj = courses.find(c => c.code === code);
+            if(!courseObj) return;
+
+            out.innerHTML = `<div class='text-blue-400 animate-pulse font-bold text-xs'><i class='fa-solid fa-circle-notch animate-spin mr-2'></i> Profesa Kavishe AI anaandaa ubao wa mhadhara...</div>`;
+            const prompt = `Nipe mhadhara kamili, mrefu na mzito sana wa chuo kikuu kuhusu kozi ya ${courseObj.code} - ${courseObj.name}. Mada za kuchambua: ${courseObj.topics.join(', ')}.`;
+            const response = await askUniversityAI(prompt);
+            out.innerHTML = response.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-black">$1</strong>');
+            document.getElementById('lectureBoardTitle').innerText = `Mhadhara: ${courseObj.code} (${col})`;
+        });
+
+        document.getElementById('sendUniChatBtn').addEventListener('click', async () => {
+            const input = document.getElementById('universityChatInput');
+            const txt = input.value.trim();
+            if(!txt) return;
+            input.value = "";
+            const out = document.getElementById('lectureOutput');
+            out.innerHTML += `<div class='mt-4 p-3 bg-slate-900/80 rounded-xl border border-slate-800/80 text-xs'><b>Mwanafunzi:</b> ${txt}</div>`;
+            const loadingId = "load-" + Date.now();
+            out.innerHTML += `<div id='${loadingId}' class='text-blue-400 animate-pulse mt-2 text-xs'>Profesa Kavishe AI anatafuta jibu...</div>`;
+            out.scrollTop = out.scrollHeight;
+            const response = await askUniversityAI(`Mwanafunzi anauliza swali hili gumu, mpe ufafanuzi wa kitaaluma: ${txt}`);
+            document.getElementById(loadingId)?.remove();
+            out.innerHTML += `<div class='mt-2 p-3 bg-blue-950/20 rounded-xl border border-blue-900/30 text-xs text-slate-200'><b>Profesa Kavishe AI:</b> ${response.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-black">$1</strong>')}</div>`;
+            out.scrollTop = out.scrollHeight;
+        });
+    </script>
+</body>
+</html>
